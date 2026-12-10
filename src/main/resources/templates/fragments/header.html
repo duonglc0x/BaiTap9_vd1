@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header th:fragment="header" class="topbar">
+    <nav>
+        <a class="brand" th:href="@{/}">UTEShop</a>
+        <div class="account" sec:authorize="isAuthenticated()">
+            <img class="avatar" th:src="${#authentication.principal.images != null and !#strings.isEmpty(#authentication.principal.images) ? #authentication.principal.images : '/images/avatar-default.svg'}" alt="Avatar">
+            <div class="identity">
+                <strong th:text="${#authentication.principal.fullName}">Nguyễn Văn A</strong>
+                <span th:text="${'(' + #authentication.principal.username + ')'}">(username)</span>
+                <span th:text="${#authentication.principal.email}">email@example.com</span>
+                <span class="role" th:text="${#authentication.principal.role}">ROLE_USER</span>
+            </div>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Đăng xuất</button>
+            </form>
+        </div>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Đăng nhập</a>
+    </nav>
+</header>
+</body>
+</html>
